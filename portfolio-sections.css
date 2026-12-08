@@ -1,0 +1,231 @@
+/* Home page collection. The case pages keep their own layouts. */
+.work-shelf,
+.archive,
+#about,
+#contact {
+  --slate: #11151c;
+  --blue: #2446cd;
+  --secondary: #4e5764;
+  --rule: #d7dce4;
+  color: var(--slate);
+}
+.work-shelf,
+.archive {
+  padding: clamp(45px, 6vw, 86px) 0 0;
+  scroll-margin-top: 18px;
+}
+.shelf-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+}
+.shelf-heading h2 {
+  color: var(--slate);
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -.055em;
+}
+.shelf-heading > a,
+.shelf-link,
+.shelf-alternate {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 650;
+}
+.shelf-heading > a:hover,
+.shelf-link:hover,
+.shelf-alternate:hover,
+.shelf-card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+.shelf-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 16px;
+  scroll-margin-top: 112px;
+}
+.shelf-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e8ebf0;
+  box-shadow: inset 0 0 0 1px #1823350e;
+}
+.shelf-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.shelf-ops { background: #e9edf7; }
+.shelf-ops img { object-fit: contain; }
+.shelf-card .shelf-meta {
+  margin: 15px 0 6px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--secondary);
+}
+.shelf-card h3 { font-size: clamp(21px, 2vw, 28px); line-height: 1.3; }
+.shelf-card p {
+  margin: 8px 0 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--secondary);
+}
+.shelf-card > .shelf-link,
+.shelf-card > .shelf-links { margin-top: auto; }
+.shelf-links { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 17px; }
+.shelf-link, .shelf-alternate { min-height: 36px; }
+.shelf-alternate { color: var(--secondary); font-weight: 500; }
+.archive { margin-top: clamp(35px, 5vw, 68px); border-top: 1px solid var(--rule); }
+.archive-layout { display: grid; grid-template-columns: minmax(135px, .18fr) minmax(0, 1fr); gap: clamp(22px, 4.3vw, 70px); }
+.archive-rail { position: sticky; top: 98px; align-self: start; padding: 4px 0; }
+.archive-rail > b { color: var(--secondary); font-size: 12px; font-weight: 550; }
+.archive-links { display: flex; flex-direction: column; align-items: flex-start; margin-top: 12px; gap: 2px; }
+.archive-links a {
+  padding: 6px 12px 6px 0;
+  font-size: 14px;
+  color: var(--secondary);
+  line-height: 1.65;
+}
+.archive-links a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.archive-content,
+.archive-content > * { min-width: 0; }
+.archive-content section {
+  padding: 28px 0 38px;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 25px;
+}
+.archive-content .section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin: 0 0 17px;
+}
+.archive-content .section-title h2 {
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+.archive-content .section-title p,
+.archive-content figcaption > span,
+.archive-content .catalog-card > span { color: var(--secondary); font-size: 12px; margin: 0; }
+.archive .catalog-grid,
+.archive .film-grid,
+.archive .poster-grid,
+.archive .concept-grid { gap: clamp(12px, 1.6vw, 20px); }
+.archive .catalog-card {
+  min-width: 0;
+  background: transparent;
+  color: var(--slate);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  gap: 3px;
+}
+.archive .catalog-card > img,
+.archive .catalog-card > video,
+.archive .film-grid video,
+.archive .concept-image,
+.archive .poster-grid button {
+  border-radius: 8px;
+}
+.archive .catalog-card > img, .archive .catalog-card > video { margin-bottom: 7px; }
+.archive .catalog-card > strong,
+.archive figure figcaption strong { font-size: 15px; line-height: 1.45; font-weight: 650; }
+.archive .catalog-card > img { border: 1px solid var(--rule); background: #e7eaf0; }
+.archive .catalog-card > video { object-fit: contain; background: #10131a; }
+.archive .catalog-card:is(a,button):hover > strong { color: var(--blue); }
+.archive .catalog-card .actions { margin-top: 4px; gap: 12px; }
+.archive .catalog-card .button,
+.archive .inline-links > button,
+.archive .model-grid figcaption button,
+.archive .apple-tour summary,
+.archive .inline-links summary,
+.archive .film-grid figcaption a {
+  min-height: 32px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 13px;
+  color: var(--blue);
+}
+.archive #film .film-grid { gap: 20px clamp(12px, 1.6vw, 20px); }
+.archive #film video { border-radius: 8px; }
+.archive .film-grid figcaption { align-items: baseline; padding-top: 6px; }
+.archive .film-grid figcaption a { min-height: 0; }
+.archive .web-demo-card { min-width: 0; }
+.archive .apple-tour { margin-top: 1px; }
+.archive .apple-tour video { margin-top: 6px; }
+.archive .poster-grid img { background: #e9ebef; }
+.archive .poster-grid figcaption { padding: 9px 0 0; }
+.archive .concept-grid h3 { margin-top: 8px; font-size: 19px; }
+.archive .concept-grid p { margin: 4px 0; color: var(--secondary); }
+.archive .model-grid figcaption { color: var(--secondary); }
+.archive .archive-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.archive .archive-pair .film-grid,
+.archive .archive-pair .catalog-grid { grid-template-columns: 1fr; }
+.archive .archive-pair .catalog-card > img { margin-bottom: 7px; }
+.archive #rain .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#about,
+#contact {
+  border-top: 1px solid var(--rule);
+  padding: clamp(38px, 5vw, 70px) 0;
+}
+#about { margin-top: 36px; }
+#about p, #contact p,
+#about .capabilities span,
+#contact .contact-links > a + a { color: var(--secondary); }
+#about .about-name, #about h2, #about h3, #contact h2 { color: var(--slate); }
+#about summary { color: var(--blue); }
+#about .capabilities li { border-bottom-color: var(--rule); }
+#contact .button { color: var(--blue); border: 1px solid var(--rule); background: white; }
+#contact .button.primary { color: white; background: var(--blue); border-color: var(--blue); }
+@media (max-width: 1000px) {
+  .shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 30px; }
+  .shelf-image { aspect-ratio: 1.9; }
+  .archive-layout { grid-template-columns: 1fr; gap: 18px; }
+  .archive-rail { position: static; padding: 0; }
+  .archive-rail > b { display: none; }
+  .archive-links { flex-direction: row; flex-wrap: wrap; gap: 7px; margin-top: 0; }
+  .archive-links a { border: 1px solid var(--rule); border-radius: 99px; padding: 6px 12px; background: #fff; font-size: 13px; }
+}
+@media (max-width: 600px) {
+  .work-shelf { padding-top: 32px; }
+  .shelf-grid { grid-template-columns: 1fr; row-gap: 18px; }
+  .shelf-card { display: grid; grid-template-columns: minmax(100px, .75fr) minmax(0, 1.25fr); column-gap: 14px; align-items: start; }
+  .shelf-card .shelf-image { grid-row: 1 / span 4; aspect-ratio: 1.05; }
+  .shelf-card .shelf-meta { margin: 0 0 3px; font-size: 11px; }
+  .shelf-card h3 { font-size: 19px; }
+  .shelf-card p { margin: 5px 0 2px; font-size: 13px; line-height: 1.55; }
+  .shelf-card .shelf-link, .shelf-card .shelf-alternate { font-size: 12px; }
+  .archive { margin-top: 32px; }
+  .archive-content section { padding: 20px 0 29px; }
+  .archive-links a { padding: 6px 10px; }
+  .archive .catalog-grid, .archive .concept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive .archive-pair { display: block; }
+  .archive .archive-pair .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive .poster-grid figure:last-child { grid-column: auto; width: auto; margin: 0; }
+  .archive .inline-links details { display: block; margin: 0; width: 100%; }
+}
+@media (max-width: 380px) {
+  .shelf-card { grid-template-columns: 95px minmax(0, 1fr); }
+  .archive .concept-grid, .archive #rain .catalog-grid { grid-template-columns: 1fr; }
+}

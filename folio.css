@@ -1,0 +1,137 @@
+/* Shared palette and typography for the portfolio and its case pages. */
+:root {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --surface: #fff;
+  --ink: #151923;
+  --muted: #525b6a;
+  --cyan: #2446cd;
+  --violet: #344c9b;
+  --line: #d4d8df;
+  --folio-blue: #2446cd;
+}
+body { background: var(--bg); color: var(--ink); font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+::selection { background: #c7d3ff; color: #10245c; }
+header { background: var(--bg); }
+.button { background: #fff; border-color: var(--line); }
+.button:hover { background: #eaedfa; }
+.button.primary { color: #fff; background: var(--folio-blue); border-color: var(--folio-blue); }
+.button.primary:hover { background: #1935ac; }
+.skip { color: #fff; }
+body.folio-home { background: var(--bg); color: var(--ink); }
+.folio-home main, .folio-home footer, .folio-header nav {
+  max-width: 1440px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 80px);
+}
+.folio-header { border-bottom: 1px solid #d2d7e0; }
+.folio-header nav { padding-block: 0; height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.folio-wordmark, .folio-nav { display: inline-flex; align-items: center; }
+.folio-wordmark { gap: 9px; font-size: 17px; font-weight: 800; letter-spacing: -.04em; }
+.folio-wordmark span { color: var(--muted); font-weight: 500; padding-left: 3px; font-size: 13px; }
+.folio-wordmark i { width: 23px; height: 23px; display: block; background: linear-gradient(130deg,transparent 0 17%,#2446cd 18% 35%,transparent 36% 44%,#2446cd 45% 62%,transparent 63% 71%,#2446cd 72% 89%,transparent 90%); }
+.folio-nav { gap: clamp(14px,2.7vw,38px); }
+.folio-nav a { font-size: 14px; font-weight: 600; }
+.folio-nav a:hover { color: var(--folio-blue); }
+.nav-contact { border: 1px solid #c7cdd9; padding: 5px 15px; border-radius: 4px; }
+.masthead { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding: clamp(32px,4vw,58px) 0 clamp(22px,2.7vw,38px); }
+.mast-title { display: flex; align-items: baseline; gap: 14px; }
+.mast-title h1 { color: #11151c; font-size: clamp(46px,5vw,76px); line-height: 1; font-weight: 800; letter-spacing: -.072em; }
+.mast-title h1 span { color: var(--folio-blue); }
+.roman { font-size: 11px; letter-spacing: .13em; color: #535d6e; }
+.mast-bio { text-align: right; padding-bottom: 2px; }
+.mast-bio strong { font-size: clamp(14px,1.3vw,19px); }
+.mast-bio p { margin: 2px 0 0; font-size: 13px; }
+.spotlight { padding: 0; scroll-margin-top: 75px; }
+.spot-stage { position: relative; touch-action: pan-y pinch-zoom; }
+.spot-slide { display: grid; grid-template-columns: 39% minmax(0,1fr); overflow: hidden; border-radius: 9px; background: #2446cd; }
+.spot-slide[hidden] { display: none; }
+.spot-slide:not([hidden]) .spot-art img { animation: spot-in .4s ease-out; }
+@keyframes spot-in { from {opacity:.84;transform:scale(1.012)} to {opacity:1;transform:scale(1)} }
+.spot-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-width: 0; color: #fff; padding: clamp(24px,3.2vw,48px); }
+.spot-category { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 650; color: #e1e7ff; }
+.spot-category span { width: 19px; height: 2px; background: #d5dffe; }
+.spot-copy h2 { font-size: clamp(31px,3.1vw,52px); letter-spacing: -.042em; line-height: 1.1; margin: 15px 0 12px; }
+.spot-desc { margin: 0; max-width: 29em; line-height: 1.7; color: #edf1ff; font-size: clamp(13px,1vw,16px); }
+.spot-result { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin-top: 17px; }
+.spot-result b { font-family: Arial,"Microsoft YaHei",sans-serif; font-size: clamp(25px,2.3vw,38px); letter-spacing: -.04em; line-height: 1.15; }
+.spot-result small, .spot-medium { color: #e1e7ff; font-size: 12px; }
+.spot-medium { margin: 18px 0 0; }
+.spot-link { display: inline-flex; align-items: center; min-height: 41px; gap: 16px; padding: 7px 14px; background: #fff; border-radius: 4px; color: #182b71; font-size: 13px; font-weight: 700; margin-top: 20px; }
+.spot-link:hover { background: #e2e9ff; }
+.spot-art { min-width: 0; display: block; position: relative; background: #dce2ee; }
+.spot-art img { width: 100%; height: 100%; position:absolute; inset:0; object-fit: cover; display:block; }
+.spot-stage { min-height:0 }
+.spot-slide { min-height: clamp(320px,27vw,425px); }
+.slide-fitfuel { background: #213d40; }
+.slide-shehuo { background: #392e36; }
+.slide-rain { background: #303a48; }
+.spot-bar { display:flex; align-items:center; justify-content:space-between; gap:14px; border-bottom:1px solid var(--line); padding: 13px 0; }
+.spot-pickers,.spot-tools { display:flex; align-items:center; }
+.spot-pickers { gap:6px; }
+.spot-pickers button { display:flex; min-height:44px; align-items:center; gap:9px; padding:5px 10px 5px 5px; border-radius:5px; border:1px solid transparent; background:transparent; color:#525b69; font-size:13px; white-space:nowrap; }
+.spot-pickers img { width:45px; height:31px; object-fit:cover; border-radius:2px; }
+.spot-pickers button[aria-pressed=true] { color:#1b36a3; border-color:#bec9ee; background:#e9edfb; font-weight:700; }
+.spot-pickers button:hover { background:#e6eaf1; }
+.spot-tools { gap:5px; }
+.spot-tools button { width:40px; height:40px; padding:0; color:#242c39; border:1px solid #cbd0d9; border-radius:50%; background:transparent; font-size:18px; line-height:1; }
+.spot-tools button:hover { color:var(--folio-blue); border-color:var(--folio-blue); }
+.spot-tools [data-rotation] { font-size:13px; }
+.visually-hidden { clip-path:inset(50%); overflow:hidden; position:absolute; width:1px; height:1px; white-space:nowrap; }
+.folio-home :is(a,button,summary):focus-visible { outline:3px solid #3257ee; outline-offset:3px; }
+.spot-slide :is(a,button):focus-visible { outline:3px solid #fff; outline-offset:-4px; box-shadow:inset 0 0 0 6px #2446cd; }
+@media(max-width:900px) and (min-width:701px) {
+ .spot-slide {grid-template-columns:44% minmax(0,1fr)}
+ .spot-copy {padding:24px}
+ .spot-art img {object-fit:contain}
+}
+@media(max-width:700px) {
+ .folio-header nav {height:54px; flex-wrap:nowrap}
+ .folio-nav {gap:14px}
+ .folio-nav a {font-size:12px}
+ .nav-contact {padding:4px 8px}
+ .masthead {display:block;padding:26px 0 18px}
+ .mast-title {gap:10px}
+ .mast-title h1 {font-size:44px}
+ .mast-bio {display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;text-align:left;margin-top:9px}
+ .mast-bio strong {font-size:14px}
+ .mast-bio p {font-size:12px}
+ .spot-slide {grid-template-columns:1fr;min-height:0}
+ .spot-art {grid-row:1;aspect-ratio:16/9}
+ .spot-copy {position:relative;justify-content:flex-start;padding:20px;min-height:175px}
+ .spot-copy h2 {font-size:30px;line-height:1.18;margin:6px 0}
+ .spot-category {font-size:11px}
+ .spot-desc {font-size:13px;line-height:1.55;max-width:100%}
+ .spot-result,.spot-medium {margin-top:auto;padding-top:12px;max-width:63%}
+ .spot-result {gap:0 6px}
+ .spot-result b {font-size:22px}
+ .spot-result small,.spot-medium {font-size:10px}
+ .spot-link {position:absolute;bottom:16px;right:16px;margin:0;min-height:37px;font-size:12px;gap:5px;padding:5px 8px}
+ .spot-bar {flex-wrap:wrap;gap:5px 8px;padding:7px 0}
+ .spot-tools {gap:2px}
+ .spot-tools button {width:33px;height:33px;font-size:16px}
+ .spot-pickers {gap:0}
+ .spot-pickers button {min-height:40px;padding:4px 6px;font-size:12px}
+ .spot-pickers img {display:none}
+}
+@media(max-width:390px) {
+ .folio-wordmark span {display:none}
+ .spot-bar {display:grid;grid-template-columns:1fr auto;gap:0}
+ .spot-tools button {width:27px;height:32px;border:0}
+ .spot-pickers button {padding:3px 4px}
+ .spot-copy {min-height:185px}
+ .spot-result {flex-direction:column;gap:1px}
+}
+@media(prefers-reduced-motion:reduce) { .spot-slide:not([hidden]) .spot-art img {animation:none} }
+.ops-case a { color: #233fab; text-decoration: underline; text-underline-offset: 3px; }
+.ops-case .evidence h2 { color: var(--folio-blue); }
+.ops-case .evidence img { border: 1px solid var(--line); border-radius: 7px; }
+.ops-case .evidence { margin-top: 22px; }
+.ops-case section + section { border-top: 1px solid var(--line); }
+body:not(.folio-home) .fitfuel-promos video { background: #11151c; }
+@media(max-width:600px){.ops-case main {padding:35px 20px}}
+.spot-pickers .picker-short {display:none}
+@media(max-width:375px){
+  .spot-pickers .picker-full {display:none}
+  .spot-pickers .picker-short {display:inline}
+  .spot-pickers button {min-width:35px}
+  .spot-tools button {width:35px;min-height:40px}
+}
