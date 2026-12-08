@@ -8,3 +8,23 @@
 .model-grid{max-width:1000px}.model-grid>figure>button{position:relative;height:auto;aspect-ratio:16/10}.model-grid .model-castle img,.model-grid .model-shrine img{position:absolute;right:0;bottom:0;width:200%;height:200%;max-width:none;object-fit:fill;transform:none}@media(max-width:720px){.model-grid>figure>button{height:auto;aspect-ratio:16/10}}
 
 #film .film-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}#film figure{min-width:0;margin:0}#film video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#080a10}#film figcaption{flex-wrap:wrap;gap:6px 12px}@media(max-width:960px){#film .film-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#film .film-grid{grid-template-columns:1fr;gap:16px}}
+
+:root{--portfolio-gold:#e9b66d;--portfolio-paper:#f6efe3}
+body:has(.portfolio-hero){background:#131210;color:var(--portfolio-paper)}
+.portfolio-hero{min-height:0;padding-block:clamp(48px,8vw,112px);gap:clamp(26px,6vw,90px)}
+.portfolio-hero h1{font-size:clamp(54px,8vw,112px);line-height:1;letter-spacing:-.06em;margin:.15em 0}
+.portfolio-hero .hero-role{font-size:clamp(18px,2.2vw,32px);color:var(--portfolio-gold);font-weight:700}
+.hero-proof strong{font-size:clamp(32px,5vw,62px);color:var(--portfolio-gold);line-height:1}
+.hero-proof small{display:block;margin-top:6px}
+.hero-still{min-width:0;margin:0}
+.hero-still img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px}
+.hero-still figcaption{margin-top:12px}
+body:has(.portfolio-hero) .button.primary{background:var(--portfolio-gold);border-color:var(--portfolio-gold);color:#20160c}
+.catalog-index{border-top:1px solid #ffffff26}
+.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.catalog-card{display:grid;align-content:start;gap:10px;text-align:left;color:inherit;min-width:0;background:#211e19;border:1px solid #ffffff20;border-radius:14px;padding:12px}
+.catalog-card img,.catalog-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.catalog-card span{font-size:.9rem}
+#stand-steady{scroll-margin-top:120px}
+@media(max-width:920px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.catalog-grid{grid-template-columns:1fr}.portfolio-hero{padding-block:36px 48px}.portfolio-hero .hero-still{margin-top:8px}}
